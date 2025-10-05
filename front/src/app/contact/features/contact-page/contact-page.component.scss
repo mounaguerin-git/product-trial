@@ -1,0 +1,19 @@
+.required-field {
+  color: var(--red-500);
+}
+
+:host ::ng-deep {
+  .contact-card {
+    margin: 2rem 0;
+  }
+
+  .p-card-content {
+    padding-top: 1rem;
+  }
+
+  .p-button {
+    &.p-button-loading-icon {
+      font-size: 0.8rem;
+    }
+  }
+}

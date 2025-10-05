@@ -1,0 +1,41 @@
+<p-toolbar [style]="{ height: '100px' }">
+  <div class="p-toolbar-group-start">
+    <img src="assets/icons/icon-72x72.png" alt="logo"/>
+  </div>
+  <div class="p-toolbar-group-center">
+    {{ title }}
+  </div>
+  <div class="p-toolbar-group-end">
+    <div class="p-toolbar-group-end flex align-items-center">
+      @if (authService.isAuthenticated()) {
+        <div class="cart-icon mr-4 position-relative" routerLink="/cart" title="Voir le panier">
+          <i class="pi pi-shopping-cart" style="font-size: 2rem"></i>
+          @if (cartService.itemCount() > 0) {
+            <span class="cart-badge">{{ cartService.itemCount() }}</span>
+          }
+        </div>
+        <p-button icon="pi pi-sign-out" [rounded]="true" [text]="true" [raised]="true" (click)="logout()"/>
+      }
+      @else {
+        <button pButton icon="pi pi-user-plus" label="S'inscrire" routerLink="/register" class="p-button-text mr-2"></button>
+        <button pButton icon="pi pi-sign-in" label="Se connecter" routerLink="/login"></button>
+      }
+    </div>
+  </div>
+</p-toolbar>
+<p-splitter
+  [panelSizes]="[20, 80]"
+  [style]="{ height: 'calc(100vh - 100px)' }">
+  <ng-template pTemplate>
+    <div class="w-full">
+      @if (authService.isLoggedIn()) {
+        <app-panel-menu/>
+      }
+    </div>
+  </ng-template>
+  <ng-template pTemplate>
+    <div class="w-full app-content">
+      <router-outlet></router-outlet>
+    </div>
+  </ng-template>
+</p-splitter>

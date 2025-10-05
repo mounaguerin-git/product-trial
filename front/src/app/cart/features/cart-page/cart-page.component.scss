@@ -1,0 +1,43 @@
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+
+  .empty-cart-icon {
+    font-size: 4rem;
+    color: var(--text-color-secondary);
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: var(--text-color-secondary);
+    margin-bottom: 2rem;
+  }
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+
+  .product-name {
+    font-weight: 500;
+  }
+}
+
+:host ::ng-deep {
+  .p-card-content {
+    padding: 0;
+  }
+
+  .p-datatable-footer {
+    font-weight: 700;
+  }
+}

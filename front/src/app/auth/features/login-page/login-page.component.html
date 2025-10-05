@@ -1,0 +1,63 @@
+<p-toast></p-toast>
+
+<div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+  <div class="mt-6">
+    <p-card header="Connexion">
+
+      <p-panel header="Comptes de test disponibles" [toggleable]="true" styleClass="mb-3">
+        <div class="test-accounts-info">
+          <p><strong>Utilisateur standard:</strong> user&#64;guerinshop.com / mot de passe: user</p>
+          <p><strong>Administrateur:</strong> admin&#64;guerinshop.com / mot de passe: admin</p>
+          <p class="admin-note"><i class="pi pi-info-circle"></i> Seul l'administrateur a les droits pour ajouter, mettre à jour ou supprimer un produit.</p>
+        </div>
+      </p-panel>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+        <div class="field">
+          <label for="email" class="block">Email <span class="required-field">*</span></label>
+          <input
+            id="email"
+            type="email"
+            pInputText
+            formControlName="email"
+            class="w-full"
+            [ngClass]="{'ng-invalid ng-dirty': emailControl?.invalid && emailControl?.touched}"
+          />
+
+          @if (emailControl?.invalid && emailControl?.touched) {
+            <small class="p-error">Email valide requis</small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password" class="block">Mot de passe <span class="required-field">*</span></label>
+          <p-password
+            id="password"
+            formControlName="password"
+            [toggleMask]="true"
+            styleClass="w-full"
+            [feedback]="false"
+            [ngClass]="{'ng-invalid ng-dirty': passwordControl?.invalid && passwordControl?.touched}"
+          ></p-password>
+
+          @if (passwordControl?.invalid && passwordControl?.touched) {
+            <small class="p-error">Mot de passe requis</small>
+          }
+        </div>
+
+        <div class="flex justify-content-between align-items-center mt-4">
+          <a routerLink="/register">Pas de compte ? S'inscrire</a>
+          <button
+            pButton
+            type="submit"
+            label="Se connecter"
+            icon="pi pi-sign-in"
+            [disabled]="loginForm.invalid || loading"
+            [loading]="loading">
+          </button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</div>

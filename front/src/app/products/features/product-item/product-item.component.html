@@ -1,0 +1,71 @@
+<p-toast></p-toast>
+
+<p-card class="block mb-2">
+  <div class="flex flex-column md:flex-row">
+    <div class="flex-1">
+      <!-- Main product details -->
+      <div class="flex align-items-center mb-2">
+        <span class="font-medium text-secondary text-sm mr-2 py-1 px-2 border-round"
+              [ngClass]="{
+                'bg-primary-100 text-primary-700': product().category === 'Electronics',
+                'bg-teal-100 text-teal-700': product().category === 'Fitness',
+                'bg-blue-100 text-blue-700': product().category === 'Clothing',
+                'bg-orange-100 text-orange-700': product().category === 'Accessories'
+              }">
+          {{ product().category }}
+        </span>
+        <span class="text-sm font-medium text-500 ml-2">Ref: {{ product().internalReference }}</span>
+      </div>
+
+      <div class="text-xl font-medium text-900 mb-1">{{ product().name }}</div>
+      <div class="text-sm text-600 mb-3">{{ product().description }}</div>
+
+      <div class="flex flex-wrap align-items-center mb-2 gap-3">
+        <!-- Price -->
+        <span class="text-lg font-bold text-900">{{ product().price | currency:'EUR' }}</span>
+
+        <!-- Inventory -->
+        <span class="px-2 py-1 text-xs border-round font-medium"
+              [ngClass]="{
+                'bg-green-100 text-green-700': product().inventoryStatus === 'INSTOCK',
+                'bg-yellow-100 text-yellow-700': product().inventoryStatus === 'LOWSTOCK',
+                'bg-red-100 text-red-700': product().inventoryStatus === 'OUTOFSTOCK'
+              }">
+          @switch (product().inventoryStatus) {
+            @case ('INSTOCK') { En stock }
+            @case ('LOWSTOCK') { Stock limité }
+            @case ('OUTOFSTOCK') { Rupture de stock }
+            @default { {{product().inventoryStatus}} }
+          }
+        </span>
+
+        <!-- Rating -->
+        @if (product().rating) {
+          <span class="flex align-items-center gap-1">
+          @for (star of getRatingStars(product().rating); track $index) {
+            <i class="pi pi-star-fill text-yellow-500"></i>
+          }
+            <span class="text-sm text-600">({{product().rating}})</span>
+        </span>
+        }
+      </div>
+
+      <!-- Secondary details -->
+      <div class="text-xs text-500 mb-3">
+        Code: {{ product().code }} |
+        Créé le: {{ product().createdAt | date:'dd/MM/yyyy' }}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex gap-3 mt-3">
+        <p-button
+          icon="pi pi-shopping-cart"
+          (onClick)="addToCart()"
+          [disabled]="product().inventoryStatus === 'OUTOFSTOCK'"
+        ></p-button>
+        <p-button *adminOnly label="Modifier" severity="secondary" (onClick)="onUpdate()"/>
+        <p-button *adminOnly label="Supprimer" severity="danger" (onClick)="onDelete()" />
+      </div>
+    </div>
+  </div>
+</p-card>
